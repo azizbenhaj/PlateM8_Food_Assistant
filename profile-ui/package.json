@@ -1,0 +1,22 @@
+{
+  "name": "food-assistant-profile-ui",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "backend": "cd ../backend && .venv/bin/python3.11 server.py",
+    "start": "concurrently --names \"UI,API\" --prefix-colors \"cyan,yellow\" \"npm run dev\" \"npm run backend\"",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.2.1",
+    "vite": "^6.0.3"
+  }
+}

@@ -1,0 +1,65 @@
+flowchart TB
+    USER((User))
+    IN["User message<br/>pantry ingredients OR named meal"]
+    PROF["Profile<br/>targets · weightGoal · consumed"]
+
+    USER --> IN
+    IN --> AGENT
+    PROF --> AGENT
+
+    AGENT["Create ReAct agent<br/>LLM + Tool meal_lookup + Tool pantry_match"]
+
+    subgraph REACT1["Phase 1 — ReAct up to 3 iterations"]
+        T1[Think]
+        A1[Act — call one tool]
+        O1[Observe tool result]
+        T1 --> A1 --> O1
+        O1 -->|iteration less than 3| T1
+    end
+
+    AGENT --> T1
+    O1 --> ROUTE{Tool used?}
+
+    TOOL_MEAL[Tool meal_lookup<br/>find dish in DB]
+    TOOL_ING[Tool pantry_match<br/>vector search top 10]
+
+    A1 --> TOOL_MEAL
+    A1 --> TOOL_ING
+    TOOL_MEAL --> O1
+    TOOL_ING --> O1
+
+    ROUTE -->|meal| M_OUT[Output<br/>per 100g kcal protein carbs fat<br/>cuisine · diet fit · facts]
+    ROUTE -->|ingredients| I_OUT[Output<br/>10 recipes · missing ingredients]
+
+    M_OUT --> M_SHOW[Show to user]
+    M_SHOW --> M_ASK{Log meal?}
+    M_ASK -->|yes| M_WEIGHT[Ask grams eaten]
+    M_WEIGHT --> M_PHOTO[Optional meal photo]
+    M_ASK -->|no| END_CHAT[End]
+    M_PHOTO --> UPDATE
+
+    I_OUT --> I_SHOW[Show 10 recipes]
+    I_SHOW --> I_PICK[User selects one recipe]
+
+    subgraph REACT2["Phase 2 — ReAct up to 3 iterations"]
+        T2[Think]
+        A2[Act — recipe_detail from DB]
+        O2[Observe]
+        T2 --> A2 --> O2
+        O2 -->|iteration less than 3| T2
+    end
+
+    I_PICK --> T2
+    O2 --> I_FULL[LLM output<br/>full ingredients · steps · time<br/>per 100g macros · diet feedback]
+    I_FULL --> I_ASK{Log preparing this meal?}
+    I_ASK -->|yes| I_PORTION[Ask portion or servings]
+    I_ASK -->|no| END_CHAT
+    I_PORTION --> UPDATE
+
+    subgraph UPDATE["Update profile"]
+        CALC[Add meal macros to consumed<br/>calories protein carbs fat]
+        RINGS[Dashboard rings vs daily targets]
+        CALC --> RINGS
+    end
+
+    UPDATE --> END_CHAT

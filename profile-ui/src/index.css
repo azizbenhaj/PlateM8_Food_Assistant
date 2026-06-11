@@ -1,0 +1,30 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-deep: #0f766e;
+  --bg-mid: #14b8a6;
+  --bg-light: #ccfbf1;
+  --text: #134e4a;
+  --text-muted: #5b7c7a;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(145deg, #0d9488 0%, #2dd4bf 35%, #fef3c7 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+}

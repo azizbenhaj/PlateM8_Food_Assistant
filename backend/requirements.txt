@@ -1,0 +1,18 @@
+# LLM + ReAct agent
+openai==1.82.1
+langchain==0.3.25
+langchain-openai==0.3.16
+
+# Vector DB + embeddings (PDF 1 stack)
+chromadb==0.6.3
+sentence-transformers==3.4.1
+
+# Data processing
+pandas==2.2.3
+numpy==2.2.5
+
+# Config
+python-dotenv==1.1.0
+
+# MCP server (email notification tool)
+mcp>=1.27.2

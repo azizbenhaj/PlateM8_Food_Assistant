@@ -1,0 +1,42 @@
+flowchart TB
+    USER((User))
+
+    subgraph AUTH_FLOW["Profile & access"]
+        LAND["1. Landing — describe platform"]
+        CHOICE{"Sign in or Sign up?"}
+        SIGNIN["Sign in<br/>address + password<br/>→ console log in demo"]
+        SUP1["Sign up step 1<br/>name · address · country · password"]
+        SUP2["Sign up step 2<br/>weight · height · macro targets<br/>training · sports"]
+        DASH["Dashboard<br/>4 intake rings · edit targets · edit sports"]
+        LAND --> CHOICE
+        CHOICE -->|Sign in| SIGNIN
+        CHOICE -->|Sign up| SUP1 --> SUP2 --> DASH
+        SIGNIN --> DASH
+    end
+
+    USER --> LAND
+
+    DASH --> CHOOSE{"Choose feature"}
+
+    subgraph PIPE1["Pipeline 1 — Chat + recipes"]
+        P1_IN["Input: wants + optional ingredient list"]
+        P1_SEARCH["Search & filter catalog"]
+        P1_OUT["Recommendations with ingredients,<br/>calories, steps, recipe ideas"]
+        P1_LOG["Optional: log to daily rings"]
+        P1_IN --> P1_SEARCH --> P1_OUT --> P1_LOG
+    end
+
+    subgraph PIPE2["Pipeline 2 — Analyze meal photo"]
+        P2_IN["Upload photo"]
+        P2_ID["Recognize meal"]
+        P2_NUT["Nutrients + calories"]
+        P2_HEALTH["Health advice"]
+        P2_FLAG["Flag unhealthy items"]
+        P2_LOG["Optional: log to rings"]
+        P2_IN --> P2_ID --> P2_NUT --> P2_HEALTH --> P2_FLAG --> P2_LOG
+    end
+
+    CHOOSE -->|Chat| P1_IN
+    CHOOSE -->|Photo| P2_IN
+    P1_LOG --> DASH
+    P2_LOG --> DASH
